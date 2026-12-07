@@ -1,0 +1,16 @@
+# Approved design standard
+The owner explicitly requires preservation of the original interactive app-style portfolio. The visual baseline is the homepage and styles at merged commit 4c8075269e66e987e5b1f56b6715d04554354543.
+
+## Preserve
+- Orbital homepage, moving service spheres, central portrait/joystick and original opening experience.
+- Original typography, color palette, glass effects, animated background, light/night themes and bottom navigation.
+- Existing interior page styling, menus, Jerry+ interface and all established user journeys.
+
+## Allowed improvements
+- Refine existing components, fix clipping and spacing, improve accessibility, responsive behavior, performance and interaction reliability without changing visual identity.
+- Expand ICT projects, credentials and content using existing components and visual hierarchy.
+- Improve security, integrations, offline behavior and testing.
+- Do not introduce a replacement homepage, palette, navigation paradigm, or redesign existing screens without explicit owner approval.
+
+## Verification
+Compare visual changes against the approved baseline on mobile and desktop. Retain ICT and social-impact content, all 14 project entries, executive CV and existing booking/payment flows. Do not certify production or live rendering until actually tested.
