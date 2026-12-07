@@ -8,12 +8,12 @@ The owner explicitly requires preservation of the original interactive app-style
 
 ## Allowed improvements
 - Refine existing components, fix clipping and spacing, improve accessibility, responsive behavior, performance and interaction reliability without changing visual identity.
-- Expand ICT projects, credentials and content using existing components and visual hierarchy.
+- Expand the approved ICT project descriptions, credentials and content using existing components and visual hierarchy. Do not add other projects to the public showcase without explicit owner approval.
 - Improve security, integrations, offline behavior and testing.
 - Do not introduce a replacement homepage, palette, navigation paradigm, or redesign existing screens without explicit owner approval.
 
 ## Verification
-Compare visual changes against the approved baseline on mobile and desktop. Retain ICT and social-impact content, all 14 project entries, executive CV and existing booking/payment flows. Do not certify production or live rendering until actually tested.
+Compare visual changes against the approved baseline on mobile and desktop. Retain ICT and social-impact content, the six owner-approved project entries (Timzy Fashion, April Fresh Touch, BDS Creative Studio, Ruono Farms, MindCheck and SpeakOut), executive CV and existing booking/payment flows. Do not certify production or live rendering until actually tested.
 
 ## Owner-approved adaptive environments
 Four visual worlds (Original Signature, Digital Universe, Emerald Prestige, Platinum Edition) may rotate on new browser tab sessions, not page reloads or ordinary navigation. Signature retains baseline styling; additional environments layer only atmosphere, surface materials, accent colors and lighting over the existing interface. No replacement layout or navigation. Existing light/night toggle remains independent. A manual fixed-world preference is available in the original menu. Browser session restoration or tab duplication may preserve session storage; storage restrictions can prevent automatic rotation. Do not use unload events, tracking, timers or a database to infer tab closure. The printable CV keeps its original document styling.
