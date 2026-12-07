@@ -69,3 +69,6 @@ html[data-theme=day] .orb{box-shadow:inset 6px 8px 15px rgba(255,255,255,.25),in
   .intro-person{animation:introPerson 4.4s ease forwards!important}
   .intro-line{animation:introQuote 4.4s ease forwards!important}
 }
+
+/* Longer unified navigation remains reachable on compact phones. */
+.menu-panel{max-height:calc(100dvh - 90px - var(--safe-top) - var(--safe-bottom));overflow-y:auto;overscroll-behavior:contain}.menu-panel a:focus-visible,.orb:focus-visible,.quick-actions a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
