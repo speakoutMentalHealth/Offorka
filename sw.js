@@ -1,1 +1,23 @@
-const CACHE='jerry-v8-signature-experience';const CORE=['./','./index.html','./css/home.css','./css/style.css','./js/home.js','./js/main.js','./images/jerry-profile.jpg','./images/jerry-background.webp','./about.html','./booking.html','./contact.html','./speaking.html','./consulting.html','./impact.html','./media.html','./technology.html','./projects.html','./css/portfolio.css','./resume.html','./css/resume.css','./js/resume.js','./experience.html','./css/signature.css','./js/signature.js','./js/project-filter.js'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});
+const CACHE='jerry-v8-signature-experience';const CORE=['./','./index.html','./css/home.css','./css/style.css','./js/home.js','./js/main.js','./images/jerry-profile.jpg','./images/jerry-background.webp','./about.html','./booking.html','./contact.html','./speaking.html','./consulting.html','./impact.html','./media.html','./technology.html','./projects.html','./css/portfolio.css','./resume.html','./css/resume.css','./js/resume.js','./experience.html','./css/signature.css','./js/signature.js','./js/project-filter.js'];
+const CORE_URLS=new Set(CORE.map(path=>new URL(path,self.registration.scope).href));
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('jerry-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET'||!CORE_URLS.has(request.url))return;
+  event.respondWith(fetch(request).then(response=>{
+    if(response.ok&&response.type==='basic'){
+      const copy=response.clone();
+      event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)).catch(()=>{}));
+    }
+    return response;
+  }).catch(async()=>{
+    const cached=await caches.match(request,{cacheName:CACHE});
+    if(cached)return cached;
+    if(request.mode==='navigate'){
+      const home=await caches.match(new URL('./index.html',self.registration.scope).href,{cacheName:CACHE});
+      if(home)return home;
+    }
+    return new Response('Resource unavailable offline',{status:503,headers:{'Content-Type':'text/plain'}});
+  }));
+});
