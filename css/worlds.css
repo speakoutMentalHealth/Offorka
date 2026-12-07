@@ -39,3 +39,88 @@ html[data-world]:not([data-world="signature"])[data-theme="day"] .os :is(.dock a
 .world-preference small{display:block;font-size:.62rem;line-height:1.4;color:#c1d0e2;margin-top:6px}
 .world-preference select:focus-visible{outline:2px solid #80d7ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html[data-world]:not([data-world="signature"]) :is(.bg,.scene,.intro-stars,.intro-smoke,.intro-beam,.orb,.ring,.intro-ring,.hero-orb){animation:none!important}html[data-world]:not([data-world="signature"]) .orb-up{transform:translate(-50%,-50%) translateY(calc(var(--size)*-.47))}html[data-world]:not([data-world="signature"]) .orb-right{transform:translate(-50%,-50%) translateX(calc(var(--size)*.47))}html[data-world]:not([data-world="signature"]) .orb-down{transform:translate(-50%,-50%) translateY(calc(var(--size)*.47))}html[data-world]:not([data-world="signature"]) .orb-left{transform:translate(-50%,-50%) translateX(calc(var(--size)*-.47))}}
+
+/* World architecture, not a palette swap. Original Signature matches no rule below. */
+html[data-world="holographic"]{--world-scene:url('../images/world-digital.svg')}
+html[data-world="emerald"]{--world-scene:url('../images/world-emerald.svg')}
+html[data-world="platinum"]{--world-scene:url('../images/world-platinum.svg')}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) :is(.bg-base,.scene-base,.page-bg,.intro,.boot){background:var(--world-scene) center center/cover no-repeat var(--world-bg)}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) :is(.bg-image,.scene-image,.city-lights){opacity:0}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) .bg-vignette{background:radial-gradient(ellipse at 50% 48%,transparent 20%,#0002 65%,#0007 100%)}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"])[data-theme="day"] :is(.scene-base,.page-bg){background:linear-gradient(#f5f9ffd9,#f5f9fff0),var(--world-scene) center/cover no-repeat}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"])[data-theme="day"] .bg-base{background:linear-gradient(#f4f8ffab,#e8f2f4b3),var(--world-scene) center/cover no-repeat}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) .hub::before,html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) .hub::after{content:"";position:absolute;pointer-events:none;z-index:0}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) .orb::after{content:"";position:absolute;inset:5px;pointer-events:none;z-index:1}
+html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) .orb:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* DIGITAL UNIVERSE — command deck: cut-corner terminals, radar and circuitry. */
+html[data-world="holographic"] .hub::before{inset:-12%;border:1px solid #85eaff7a;clip-path:polygon(16% 0,84% 0,100% 16%,100% 84%,84% 100%,16% 100%,0 84%,0 16%);background:repeating-linear-gradient(0deg,transparent 0 20px,#5ac8ff12 21px 22px),repeating-linear-gradient(90deg,transparent 0 20px,#5ac8ff12 21px 22px);box-shadow:inset 0 0 40px #5bd1ff24}
+html[data-world="holographic"] .hub::after{inset:-4%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg 302deg,#5ecbff0b 302deg,#6ae5ff36 358deg,#baf4ff 359deg,transparent 360deg);mask-image:radial-gradient(transparent 27%,#000 28%,#000 69%,transparent 70%);animation:worldRadar 12s linear infinite}
+html[data-world="holographic"] :is(.ring-outer,.intro-ring-a){border-radius:24%;border:2px solid #7cdfff6b;box-shadow:0 0 24px #50c9ff27,inset 0 0 20px #50c9ff18}
+html[data-world="holographic"] .ring-main{border:5px double #76dfff85;border-left-color:transparent;border-right-color:transparent}
+html[data-world="holographic"] .ring-soft{border:2px dashed #8ad8ff6b}
+html[data-world="holographic"] .ring-gold{border:1px solid #7ad9ff55;border-bottom:3px solid #7ad9ff}
+html[data-world="holographic"] .os .orb{border-radius:23%;background:linear-gradient(135deg,#52c7ff55,transparent 20%),repeating-linear-gradient(0deg,#66ceff0a 0 1px,transparent 1px 7px),linear-gradient(145deg,#113c65,#061b31 66%,#091121);border:1px solid #73dfff;box-shadow:inset 0 0 0 3px #031327a6,inset 0 0 21px #5acfff33,0 9px 0 #071423,0 13px 28px #0009,0 0 18px #3ab8ff55}
+html[data-world="holographic"] .orb::after{border:1px dashed #a1e7ff65;border-radius:19%;background:linear-gradient(135deg,#a0edff44 0 8%,transparent 8% 92%,#a0edff44 92%)}
+html[data-world="holographic"] .orb-core{border-radius:15%;border:0;box-shadow:none}
+html[data-world="holographic"] .joy-metal{background:repeating-conic-gradient(#6ae5ff 0 2deg,#184a70 2deg 10deg,#071423 10deg 19deg);border:2px solid #8ce8ff}
+html[data-world="holographic"] .joy-socket{border-radius:22%;border:3px double #a0e8ff;box-shadow:inset 0 0 20px #42b5ff55,0 0 36px #3cb8ff44,0 12px 0 #05172c}
+html[data-world="holographic"] .os :is(.dock,.quick-actions,.ask-jerry,.icon-btn){border-radius:12px;border-color:#6ae5ff7a;box-shadow:inset 0 0 0 2px #071a32,0 0 14px #54beff25}
+html[data-world="holographic"] .intro-jo{animation:digitalMark 4.4s ease both}
+html[data-world="holographic"] .intro-person{animation:digitalReveal 4.4s ease both}
+/* EMERALD PRESTIGE — botanical observatory, water ripples and enamel medallions. */
+html[data-world="emerald"] .hub::before{inset:-13%;border:1px solid #e4c88c80;border-radius:48% 52% 46% 54% / 57% 43% 57% 43%;box-shadow:0 0 0 11px #b3d8b213,0 0 0 23px #d4b46f1a,0 0 0 34px #b3d8b20b}
+html[data-world="emerald"] .hub::after{inset:5%;border-radius:50%;border:1px solid #d9c58d65;box-shadow:0 0 0 15px #9ae8b819,0 0 0 30px #9ae8b80d;animation:emeraldRipple 8s ease-in-out infinite}
+html[data-world="emerald"] .ring-outer{border:2px dotted #d7bf84;box-shadow:0 0 0 4px #10291f,0 0 0 5px #d7bf8466}
+html[data-world="emerald"] .ring-main{border:1px solid #d8c18c7a;border-radius:48% 52% 49% 51%;box-shadow:inset 0 0 15px #c7a96630}
+html[data-world="emerald"] .ring-soft{border:3px double #a8d8ab78}
+html[data-world="emerald"] .ring-gold{border:1px solid #d2b5718c;border-left:4px solid #d2b571}
+html[data-world="emerald"] .os .orb{border-radius:43% 57% 48% 52% / 57% 44% 56% 43%;background:radial-gradient(ellipse at 30% 14%,#c7e4be88,transparent 26%),repeating-linear-gradient(118deg,#c4ebc209 0 1px,transparent 1px 7px),radial-gradient(circle at 48% 42%,#36795c,#134837 58%,#082a21);border:2px solid #d7be80;box-shadow:inset 0 0 0 4px #103d2b,inset 0 0 0 5px #e5c98977,inset 0 -12px 20px #001e17aa,0 10px 22px #0008}
+html[data-world="emerald"] .orb::after{border-radius:inherit;border:1px solid #d6c18a55;box-shadow:inset 0 0 10px #b8dfb027}
+html[data-world="emerald"] .orb-core{border-radius:inherit;box-shadow:none}
+html[data-world="emerald"] .joy-metal{background:repeating-conic-gradient(#c4a15e 0 3deg,#f6dfa5 3deg 5deg,#315844 5deg 14deg,#122e23 14deg 20deg);border:1px solid #e9d39b}
+html[data-world="emerald"] .joy-socket{border:3px double #e7c783;border-radius:47% 53% 47% 53%;background:radial-gradient(ellipse,#47866a,#133b2c 70%);box-shadow:0 0 0 6px #1c4f3b,0 0 0 7px #d4b77977,0 20px 35px #001b12aa}
+html[data-world="emerald"] .os :is(.dock,.quick-actions,.ask-jerry,.icon-btn){border-radius:28px;border:1px solid #d7c18a8c;box-shadow:inset 0 1px #e5cc8d3d,0 12px 24px #0004}
+html[data-world="emerald"] .intro-jo{animation:emeraldMark 4.4s ease both}
+html[data-world="emerald"] .intro-person{animation:emeraldReveal 4.4s ease both}
+/* PLATINUM EDITION — luminous architectural gallery and cut-glass controls. */
+html[data-world="platinum"] .os .bg-base{background:var(--world-scene) center/cover no-repeat #dce9f2}
+html[data-world="platinum"] .os .bg-vignette{background:radial-gradient(ellipse at 50% 46%,transparent 28%,#b2c7da30 70%,#647b952e)}
+html[data-world="platinum"] .os :is(.bg-stars,.bg-aurora){opacity:.09}
+html[data-world="platinum"] .os .identity h1{color:#142d42;text-shadow:0 1px 0 #fff}
+html[data-world="platinum"] .os .identity small,html[data-world="platinum"] .os .identity p{color:#314d65;text-shadow:0 1px #fff}
+html[data-world="platinum"] .hub::before{inset:-11%;border:3px solid #ffffffdb;border-radius:27%;transform:rotate(45deg);box-shadow:0 0 0 1px #718da8,0 0 0 10px #ffffff55,inset 0 0 0 9px #ffffff38}
+html[data-world="platinum"] .hub::after{inset:3%;border-radius:50%;background:linear-gradient(125deg,transparent 28%,#ffffff90 38%,transparent 49%,#ffffff68 59%,transparent 71%);mask-image:radial-gradient(transparent 29%,#000 30%,#000 68%,transparent 70%);animation:crystalGlint 9s ease-in-out infinite}
+html[data-world="platinum"] :is(.ring-outer,.ring-main,.ring-soft,.ring-gold){border-color:#738da6a8;box-shadow:0 1px 0 #fff,inset 0 1px 0 #fff;filter:none}
+html[data-world="platinum"] .ring-outer{border:4px double #8299b0;box-shadow:0 0 0 3px #ffffff99}
+html[data-world="platinum"] .ring-main{border:3px solid #fff;border-top-color:#738da6;border-bottom-color:#738da6}
+html[data-world="platinum"] .ring-soft{border:1px dashed #59738d}
+html[data-world="platinum"] .os .orb{border-radius:24% 24% 36% 36%;background:linear-gradient(132deg,#fff 0 12%,#d2e2ef 12% 20%,#f9fcff 20% 53%,#b1c6d9 53% 62%,#e6f1f8 62% 82%,#9eb4ca 82%);border:1px solid #7893aa;box-shadow:inset 0 0 0 3px #ffffffb3,inset 0 -12px 18px #66849e33,0 7px 0 #9ab1c5,0 13px 20px #47647a44;color:#17364e}
+html[data-world="platinum"] .orb::after{border-radius:inherit;border:1px solid #6988a34d;box-shadow:0 0 0 1px #fff8 inset}
+html[data-world="platinum"] .orb :is(b,em,svg){color:#16364d;text-shadow:none;filter:none}
+html[data-world="platinum"] .orb-core{border-radius:inherit;border-color:#7796b333;box-shadow:none}
+html[data-world="platinum"] .joy-metal{background:repeating-conic-gradient(#ffffff 0deg 8deg,#b4cadb 8deg 16deg,#e9f3fa 16deg 23deg,#7490ab 23deg 30deg);border:2px solid #fff}
+html[data-world="platinum"] .joy-socket{background:linear-gradient(125deg,#fff,#b8cddd 35%,#f8fcff 55%,#8ca5bd);border:3px solid #fff;border-radius:30%;box-shadow:inset 0 0 0 2px #8da6bf,0 9px 0 #91a9bf,0 22px 35px #526d884d}
+html[data-world="platinum"] .os :is(.dock,.quick-actions,.ask-jerry,.icon-btn){background:linear-gradient(140deg,#ffffffeb,#c3d7e8eb);border:1px solid #7893aa99;box-shadow:inset 0 1px #fff,0 8px 20px #516f8a30;border-radius:17px;color:#17364e}
+html[data-world="platinum"] .os :is(.dock a,.dock button,.quick-actions a,.quick-actions button,.ask-jerry,.theme-btn){color:#17364e}
+html[data-world="platinum"] .os .dock .active::before{background:#a8c5dd}
+html[data-world="platinum"] .os .quick-actions a:nth-child(2){background:#d0e1ef;color:#17364e}
+html[data-world="platinum"] .os .menu-btn span{background:#17364e}
+html[data-world="platinum"] .intro{background:var(--world-scene) center/cover no-repeat #dce9f2}
+html[data-world="platinum"] .intro-jo{background-image:linear-gradient(135deg,#233e57,#7e9ab4,#fff,#34516c);animation:crystalMark 4.4s ease both}
+html[data-world="platinum"] .intro-line{color:#17364e;text-shadow:0 1px 0 #fff}
+html[data-world="platinum"] .intro-skip{background:#f7fbffeb;color:#17364e;border-color:#7792aa}
+html[data-world="platinum"] .intro-person{animation:crystalReveal 4.4s ease both}
+html[data-world="platinum"]:not([data-theme="day"]) :is(.scene-base,.page-bg){background:linear-gradient(#26384dc9,#16273ae8),var(--world-scene) center/cover no-repeat}
+html[data-world="platinum"] .intro-ring-a{border:3px double #8da7bd;border-radius:25%}
+html[data-world="platinum"] :is(.intro-ring-b,.intro-ring-c){border-top-color:#486680;border-right-color:#fff}
+/* Distinct entrance timing: scan, organic bloom, and optical focus. */
+@keyframes worldRadar{to{transform:rotate(360deg)}}
+@keyframes emeraldRipple{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.08);opacity:.8}}
+@keyframes crystalGlint{0%,100%{transform:rotate(-25deg);opacity:.45}50%{transform:rotate(25deg);opacity:.88}}
+@keyframes digitalMark{0%{opacity:0;clip-path:inset(50% 0);transform:scale(.92)}15%,40%{opacity:1;clip-path:inset(0);transform:none}62%,100%{opacity:0;clip-path:inset(50% 0)}}
+@keyframes digitalReveal{0%,37%{opacity:0;clip-path:inset(50% 0)}66%,100%{opacity:1;clip-path:inset(0)}}
+@keyframes emeraldMark{0%{opacity:0;transform:scale(.78)}18%,40%{opacity:1;transform:none}65%,100%{opacity:0;transform:scale(1.22)}}
+@keyframes emeraldReveal{0%,38%{opacity:0;transform:scale(.58)}78%,100%{opacity:1;transform:scale(1)}}
+@keyframes crystalMark{0%{opacity:0;filter:blur(10px);transform:translateY(15px)}20%,42%{opacity:1;filter:blur(0);transform:none}65%,100%{opacity:0;filter:blur(6px)}}
+@keyframes crystalReveal{0%,37%{opacity:0;filter:blur(9px);transform:scale(1.08)}76%,100%{opacity:1;filter:blur(0);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) :is(.hub::before,.hub::after,.intro-jo,.intro-person,.intro-line,.intro-dot,.orbit-dot,.spark,.joystick){animation:none!important}html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) .intro-jo{display:none}html:is([data-world="holographic"],[data-world="emerald"],[data-world="platinum"]) :is(.intro-person,.intro-line){opacity:1;transform:none;filter:none;clip-path:none}}
