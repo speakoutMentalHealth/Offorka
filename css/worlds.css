@@ -291,3 +291,85 @@ body:has(.os){height:auto;overflow-x:hidden;overflow-y:auto}
 }
 /* Correct invalid pseudo-element selectors in the previous reduced-motion layer. */
 html[data-motion="paused"] .os .hub::before,html[data-motion="paused"] .os .hub::after{animation:none!important}
+
+/* Display quality system — scoped to existing interior pages.
+   No change to the four-world orbital art or animation. */
+html:has(.inner-app){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.inner-app{--reading-width:1120px;--page-gutter:clamp(12px,3vw,28px);padding-inline:var(--page-gutter);padding-top:calc(16px + var(--safe-top));padding-bottom:calc(112px + var(--safe-bottom))}
+.inner-app:not(:has(.dock,.bottom-dock)){padding-bottom:calc(32px + var(--safe-bottom))}
+.inner-app:has(.ask-jerry,.donate-float):has(.bottom-dock,.dock){padding-bottom:calc(160px + var(--safe-bottom))}
+.inner-app .page-top{width:100%;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;margin-bottom:20px;align-items:center}
+.inner-app .page-brand{min-width:0}
+.inner-app .page-brand h1{font-size:clamp(16px,3.7vw,24px)!important;line-height:1.18;letter-spacing:-.035em}
+.inner-app .page-brand p{font-size:clamp(11px,2.6vw,13px)!important;line-height:1.35;letter-spacing:.025em;text-transform:none;overflow-wrap:anywhere}
+.inner-app .page-theme,.inner-app .back-btn,.inner-app .theme-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+.inner-app .ux-page-actions{margin:-6px auto 16px}
+.inner-app .ux-page-actions .ux-motion{max-width:100%;white-space:normal}
+.inner-app :is(.page-shell,.page-wrap,.portfolio-page){width:100%;max-width:var(--reading-width);min-width:0}
+.inner-app :is(.hero,.section,.page-hero,.page-card,.portfolio-card,.card,.process,.feature,.paid-card){min-width:0;padding:clamp(15px,3.6vw,28px)}
+.inner-app :is(.hero,.portfolio-hero,.page-hero){padding:clamp(20px,4.5vw,48px)}
+.inner-app :is(.hero h2,.portfolio-hero h2,.page-hero h2){font-size:clamp(1.8rem,5.6vw,3.8rem)!important;line-height:1.12;letter-spacing:-.045em;overflow-wrap:break-word;max-width:23ch}
+.inner-app :is(.section h3,.page-card h3){font-size:clamp(1.35rem,4.2vw,2.1rem);line-height:1.24;letter-spacing:-.028em}
+.inner-app :is(.card h4,.portfolio-card h3,.portfolio-card h4,.process h4,.paid-card h3){line-height:1.24;letter-spacing:-.025em}
+.inner-app .paid-card h3{font-size:clamp(1.3rem,3.8vw,2rem)}
+.inner-app :is(.hero p,.page-hero p,.section p,.card p,.process p,.portfolio-card p,.page-card p){font-size:clamp(.94rem,1.8vw,1.04rem);line-height:1.65}
+.inner-app :is(.hero-inner,.grid,.page-grid,.feature-grid,.portfolio-grid,.engagement-fields,.project-journey,.actions)>*{min-width:0}
+.inner-app .hero-inner{grid-template-columns:minmax(0,1fr);gap:20px}
+.inner-app .hero-visual{min-width:0;min-height:180px}
+.inner-app :is(.grid.three,.grid.four,.page-grid,.feature-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.inner-app .paid-services{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.inner-app .paid-card.premium::before{position:static;align-self:flex-start;margin-bottom:10px;max-width:100%}
+.inner-app .paid-card{min-height:0}
+.inner-app .paid-card>span{line-height:1.4}
+.inner-app .paid-card :is(a,button){min-height:48px;padding:10px 12px;overflow-wrap:anywhere}
+.inner-app .actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.inner-app .actions .btn,.inner-app .btn{min-height:44px;max-width:100%;padding:10px 14px;line-height:1.3;overflow-wrap:anywhere}
+.inner-app .btn.primary,.inner-app .project-feature .actions .primary{color:#07111f}
+.inner-app :is(img,video,iframe){max-width:100%}
+.inner-app img{object-fit:contain}
+.inner-app .authority-hero img{object-fit:cover}
+.inner-app .portfolio-nav{gap:7px}
+.inner-app .portfolio-nav a{min-width:0;max-width:100%;line-height:1.3;padding:9px 12px;white-space:normal;overflow-wrap:anywhere}
+.inner-app .project-map-label{position:static;justify-self:end;max-width:100%;line-height:1.3;letter-spacing:.1em}
+.inner-app .portfolio-card .project-map{height:auto;min-height:190px;gap:10px}
+.inner-app .project-mark{font-size:clamp(1.9rem,6vw,2.4rem)}
+.inner-app .project-map-flow span{min-height:36px;font-size:.76rem}
+.inner-app .project-journey summary,.inner-app .authority-credential summary{overflow-wrap:anywhere}
+.inner-app :is(input,select,textarea){min-width:0;max-width:100%;font-size:16px}
+.inner-app .dock,.inner-app .bottom-dock{width:min(calc(100% - 20px),720px);left:50%;right:auto;transform:translateX(-50%);height:72px;padding:5px;gap:2px}
+.inner-app :is(.dock,.bottom-dock) :is(a,button){min-width:0;min-height:44px;flex-direction:column;gap:4px;padding:4px 2px}
+.inner-app :is(.dock,.bottom-dock) svg{width:21px;height:21px;flex-shrink:0}
+.inner-app :is(.dock,.bottom-dock) span{max-width:100%;font-size:clamp(9px,2.5vw,12px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.inner-app :is(.ask-jerry,.donate-float){max-width:calc(50% - 16px);height:48px;min-height:44px;padding:6px 10px;font-size:.8rem;line-height:1.2}
+.inner-app .ask-jerry .bubble{flex:0 0 26px;width:26px;height:26px}
+html[data-theme="day"] .inner-app :is(.dock,.bottom-dock){background:rgba(242,248,253,.96);border-color:#839bb4}
+html[data-theme="day"] .inner-app :is(.dock,.bottom-dock) :is(a,button){color:#243e56}
+html[data-theme="day"] .inner-app :is(.dock,.bottom-dock) .active{color:#10263e;background:#cedfec}
+html[data-theme="day"] .inner-app .feature{border-color:#b4c5d5;background:#f7faff99}
+html[data-theme="day"] .inner-app .card{border-color:#b4c5d5;background:#f7faffb0}
+/* The chat sheet keeps its close control accessible even with a long response. */
+.inner-app .ai-modal{height:100dvh;visibility:hidden}
+.inner-app .ai-modal.open{visibility:visible}
+.inner-app .ai-card{
+  max-height:calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
+  width:min(calc(100% - 24px),520px);bottom:calc(12px + var(--safe-bottom));
+  padding:clamp(14px,4vw,22px);overscroll-behavior:contain;overflow:auto;
+  overflow-wrap:anywhere;scroll-padding:12px
+}
+.inner-app .ai-card .modal-close{position:sticky;top:0;float:right;z-index:4;display:grid;place-items:center;width:44px;height:44px;background:#24374c;color:#fff;font-size:1.3rem;line-height:1}
+.inner-app .ai-card h2{font-size:clamp(1.45rem,5vw,1.9rem);line-height:1.2}
+.inner-app .ai-card .ai-form{grid-template-columns:minmax(0,1fr);gap:8px}
+.inner-app .ai-card .ai-form .send-btn{min-height:44px}
+.inner-app .ai-card .ai-message{max-width:100%;font-size:.9rem;line-height:1.5}
+.inner-app .ai-card .ai-messages{max-height:min(230px,36dvh)}
+.inner-app .ai-card .ai-form textarea{width:100%;min-height:72px}
+.inner-app .drawer-panel,.inner-app .launcher-grid{max-height:calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom));overflow:auto;overscroll-behavior:contain}
+@media(min-width:780px){.inner-app .hero-inner:has(.hero-visual){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media(max-width:480px){
+  .inner-app .portfolio-nav a{font-size:.79rem}
+  .inner-app .portfolio-hero.authority-hero{grid-template-columns:minmax(0,1fr)}
+  .inner-app .project-map-flow{grid-template-columns:minmax(0,1fr)}
+  .inner-app .hero-visual{min-height:170px}
+  .inner-app .page-top{gap:5px}
+}
+@media(max-height:450px){.inner-app .ai-card .ai-messages{max-height:110px}}
