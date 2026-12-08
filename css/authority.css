@@ -1,0 +1,26 @@
+/* Evidence and enquiry components, using the existing world theme tokens. */
+.authority-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:24px}
+.authority-hero figure{margin:0;text-align:center}
+.authority-hero img{width:min(100%,240px);height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:32px;border:1px solid var(--line);box-shadow:0 15px 36px #0003}
+.authority-hero figcaption{color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:8px}
+.authority-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.authority-metrics div{padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+.authority-metrics strong{display:block;font-size:clamp(1.6rem,5vw,2.3rem);color:var(--blue);line-height:1.1}
+.authority-metrics span{display:block;color:var(--muted);font-size:.78rem;line-height:1.4;margin-top:5px}
+.authority-credential details{border-top:1px solid var(--line);margin-top:auto;padding-top:8px}
+.authority-credential summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.85rem;color:var(--blue);font-weight:750}
+.authority-credential details p{font-size:.85rem;margin-bottom:10px}
+.engagement-brief{scroll-margin-top:20px}
+.engagement-form{display:grid;gap:16px;margin-top:20px}
+.engagement-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.engagement-field{display:grid;gap:6px;min-width:0}
+.engagement-field label{font-weight:750;line-height:1.4;font-size:.95rem}
+.engagement-field input,.engagement-field select,.engagement-field textarea{width:100%;min-width:0;min-height:46px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font:inherit;font-size:16px}
+.engagement-field select option{background:var(--bg);color:var(--text)}
+.engagement-field textarea{min-height:120px;resize:vertical}
+.engagement-field small,.engagement-note{font-size:.82rem;line-height:1.55;color:var(--muted)}
+.engagement-form .actions{display:flex;flex-wrap:wrap;gap:8px}
+.engagement-form .btn{padding:10px 16px;cursor:pointer;min-height:44px}
+.engagement-preview{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);padding:14px;background:var(--panel);border-radius:14px;font:inherit;color:var(--text)}
+.engagement-form [hidden]{display:none!important}
+@media(max-width:700px){.authority-hero{grid-template-columns:1fr}.authority-hero figure{order:-1}.authority-hero img{width:145px;border-radius:24px}.engagement-fields{grid-template-columns:1fr}}
