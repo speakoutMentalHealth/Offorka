@@ -149,7 +149,7 @@
         else if(!e.shiftKey&&(document.activeElement===last||!active.contains(document.activeElement))){e.preventDefault();first.focus()}
       });
     }
-    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000});
+    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000;const form=el.closest("form");if(form&&!form.querySelector(".ai-privacy-note")){const note=document.createElement("p");note.className="ai-privacy-note";note.textContent="Your question is sent to an external AI service. Do not share medical details, private identifiers, payment information or confidential client data. Educational and portfolio guidance only.";note.id="aiPrivacyNotice";form.prepend(note);el.setAttribute("aria-describedby",note.id)}});
     document.querySelectorAll("#aiMessages").forEach(el=>{el.setAttribute("role","log");el.setAttribute("aria-live","polite");el.setAttribute("aria-relevant","additions text")});
     document.querySelectorAll(".ai-close,.modal-close,.ai-backdrop,.modal-backdrop").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Close Jerry Plus")});
     document.querySelectorAll(".back-btn").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Back to home")});
