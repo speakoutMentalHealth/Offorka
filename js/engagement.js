@@ -4,7 +4,7 @@
 const form=document.getElementById("engagementForm");
 if(!form)return;
 const service=form.elements.namedItem("service");
-const allowed=["technology","speaking","training","partnership","media","consulting","concierge"];
+const allowed=["technology","human-development","speaking","training","partnership","media","consulting","concierge"];
 const requested=new URLSearchParams(location.search).get("service");
 if(allowed.includes(requested))service.value=requested;
 else if(location.hash==="#technology-enquiries")service.value="technology";
