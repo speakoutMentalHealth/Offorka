@@ -123,7 +123,7 @@
             if(sibling!==node&&!sibling.inert&&!["SCRIPT","STYLE","LINK"].includes(sibling.tagName)){sibling.inert=true;blocked.push(sibling)}
           }
         }
-        const target=next.querySelector("textarea")||next.querySelector(focusable);
+        const target=next.querySelector("textarea")||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a")||next.querySelector(focusable);
         target?.focus({preventScroll:true});
       }else{
         active=null;
@@ -151,7 +151,7 @@
     }
     document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000});
     document.querySelectorAll("#aiMessages").forEach(el=>{el.setAttribute("role","log");el.setAttribute("aria-live","polite");el.setAttribute("aria-relevant","additions text")});
-    document.querySelectorAll(".ai-close,.ai-backdrop,.modal-backdrop").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Close Jerry Plus")});
+    document.querySelectorAll(".ai-close,.modal-close,.ai-backdrop,.modal-backdrop").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Close Jerry Plus")});
     document.querySelectorAll(".back-btn").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Back to home")});
     document.querySelectorAll(".page-theme,.theme-action").forEach(el=>el.setAttribute("aria-label","Switch light or dark appearance"));
     document.querySelectorAll(".dock,.bottom-dock").forEach(nav=>{
