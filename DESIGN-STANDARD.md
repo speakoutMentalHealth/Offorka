@@ -20,3 +20,6 @@ Four visual worlds (Original Signature, Digital Universe, Emerald Prestige, Plat
 
 ## Evergreen impact content
 Public portfolio pages and Jerry+ should describe expanding participation and institutional partnerships qualitatively. Do not publish changing headcounts, registration totals or school counts as standing impact metrics without an approved, dated and maintained source. Preserve historical dates and distinguish planned engagement from delivered programmes. Keep detailed historical figures in appropriate dated internal reports.
+
+## Parallel professional careers
+Present ICT and Digital Transformation Consultancy and Mental Health Advocacy and Human Development Consultancy as equal professional pathways under one personal brand. Maintain separate focused CVs and enquiry categories; retain the combined executive CV and six approved project case studies. Keep personal commercial engagements separate from SpeakOut organizational grants, donations, sponsorships and programmes. Preserve the four-world orbital interface and avoid suggesting clinical qualifications or unverified professional outcomes.
