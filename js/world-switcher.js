@@ -92,13 +92,49 @@
   reflect();
   mq.addEventListener?.("change",reflect);
   function init(){
-    const header=document.querySelector(".page-top");
-    if(header&&!document.querySelector("[data-motion-toggle]")){
-      const row=document.createElement("div");
-      row.className="ux-page-actions";
-      const b=document.createElement("button");
-      b.type="button";b.dataset.motionToggle="";b.className="ux-motion";
-      row.append(b);header.after(row);
+    const interior=document.querySelector("main.inner-app");
+    const header=interior?.querySelector(".page-top");
+    if(interior&&header){
+      const dock=interior.querySelector(":scope > .dock,:scope > .bottom-dock");
+      const pageContent=interior.querySelector(".page-shell,.page-wrap");
+      if(!interior.querySelector("[data-motion-toggle]")){
+        const row=document.createElement("div");
+        row.className="ux-page-actions interior-preferences";
+        const b=document.createElement("button");
+        b.type="button";b.dataset.motionToggle="";b.className="ux-motion";
+        row.append(b);(pageContent||interior).append(row);
+      }
+      if(dock){
+        const footer=document.createElement("div");
+        footer.className="interior-bottom";
+        dock.setAttribute("aria-label","Main navigation");
+        for(const item of interior.querySelectorAll(":scope > .ask-jerry,:scope > .donate-float"))footer.append(item);
+        footer.append(dock);interior.after(footer);
+        document.body.classList.add("interior-shell");
+      }
+      const ai=interior.querySelector("#aiModal");
+      const card=ai?.querySelector(".ai-card");
+      if(ai&&card){
+        const close=card.querySelector(".modal-close"),avatar=card.querySelector(".ai-avatar"),title=card.querySelector("h2"),intro=card.querySelector(":scope > p"),messages=card.querySelector("#aiMessages"),form=card.querySelector("#aiForm");
+        if(close&&avatar&&title&&intro&&messages&&form){
+          const top=document.createElement("header");top.className="interior-chat-header";
+          const body=document.createElement("div");body.className="interior-chat-body";
+          intro.textContent="Explore ICT projects, professional services, wellbeing education and SpeakOut.";
+          top.append(avatar,title,close);
+          body.append(intro,messages);
+          card.prepend(top,body);
+          card.append(form);
+          ai.classList.add("interior-ai");
+          document.body.append(ai);
+          const viewport=window.visualViewport;
+          function fitChat(){
+            if(!viewport)return;
+            ai.style.setProperty("--chat-viewport-height",viewport.height+"px");
+            ai.style.setProperty("--chat-viewport-top",viewport.offsetTop+"px");
+          }
+          fitChat();viewport?.addEventListener("resize",fitChat);viewport?.addEventListener("scroll",fitChat);
+        }
+      }
     }
     document.querySelectorAll("[data-motion-toggle]").forEach(b=>b.addEventListener("click",()=>{
       paused=!paused;try{localStorage.setItem(motionKey,String(paused))}catch{}reflect();
@@ -123,7 +159,7 @@
             if(sibling!==node&&!sibling.inert&&!["SCRIPT","STYLE","LINK"].includes(sibling.tagName)){sibling.inert=true;blocked.push(sibling)}
           }
         }
-        const target=next.querySelector("textarea")||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a,.booking-close")||next.querySelector(focusable);
+        const target=(next.classList.contains("interior-ai")?next.querySelector(".modal-close"):next.querySelector("textarea"))||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a,.booking-close")||next.querySelector(focusable);
         target?.focus({preventScroll:true});
       }else{
         active=null;
@@ -149,7 +185,7 @@
         else if(!e.shiftKey&&(document.activeElement===last||!active.contains(document.activeElement))){e.preventDefault();first.focus()}
       });
     }
-    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000;const form=el.closest("form");if(form&&!form.querySelector(".ai-privacy-note")){const note=document.createElement("p");note.className="ai-privacy-note";note.textContent="Your question is sent to an external AI service. Do not share medical details, private identifiers, payment information or confidential client data. Educational and portfolio guidance only.";note.id="aiPrivacyNotice";form.prepend(note);el.setAttribute("aria-describedby",note.id)}});
+    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000;const form=el.closest("form");if(form&&!form.querySelector(".ai-privacy-note")){const note=document.createElement("p");note.className="ai-privacy-note";note.textContent=form.closest(".interior-ai")?"Sent to external AI. Avoid medical details, private identifiers, payment or confidential client data. Educational guidance only.":"Your question is sent to an external AI service. Do not share medical details, private identifiers, payment information or confidential client data. Educational and portfolio guidance only.";note.id="aiPrivacyNotice";form.prepend(note);el.setAttribute("aria-describedby",note.id)}});
     document.querySelectorAll("#aiMessages").forEach(el=>{el.setAttribute("role","log");el.setAttribute("aria-live","polite");el.setAttribute("aria-relevant","additions text")});
     document.querySelectorAll(".ai-close,.modal-close,.ai-backdrop,.modal-backdrop").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Close Jerry Plus")});
     document.querySelectorAll(".back-btn").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Back to home")});
