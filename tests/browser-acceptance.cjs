@@ -4,6 +4,47 @@ const { chromium, webkit, devices } = require("playwright");
 const BASE = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:8080/";
 const expectedWorlds = ["signature","holographic","emerald","platinum"];
 const paymentLinks = ["https://paystack.shop/pay/public","https://paystack.shop/pay/institute","https://paystack.shop/pay/lets-talk"];
+async function assertHomeLayout(page, contextLabel) {
+  const failures=await page.evaluate(()=>{
+    const bad=[];
+    const q=s=>document.querySelector(s);
+    const box=e=>e.getBoundingClientRect();
+    const bounds=box(q(".os"));
+    const header=box(q(".topbar"));
+    const quick=box(q(".quick-actions"));
+    const ai=box(q(".ask-jerry"));
+    const dock=box(q(".dock"));
+    const face=box(q(".joy-face"));
+    const center=box(q(".joystick"));
+    const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+    const inside=(a,b)=>a.left>=b.left-1&&a.top>=b.top-1&&a.right<=b.right+1&&a.bottom<=b.bottom+1;
+    const textRects=e=>{const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const out=[];for(let n; n=walker.nextNode();){if(!n.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(n);out.push(...range.getClientRects());}return out;};
+    if(overlap(quick,ai)||overlap(quick,dock)||overlap(ai,dock))bad.push("Bottom controls overlap");
+    for(const element of [q(".topbar"),q(".quick-actions"),q(".ask-jerry"),q(".dock")])if(!inside(box(element),bounds))bad.push(element.className+" outside home");
+    if(getComputedStyle(q(".identity p")).display==="none")bad.push("Professional subtitle hidden");
+    const caption=box(q(".joy-label"));
+    if(caption.height>center.height*.44)bad.push("Central caption too large");
+    if(!inside(caption,center))bad.push("Central caption outside joystick");
+    if(!inside(face,center))bad.push("Portrait outside joystick");
+    for(const orb of document.querySelectorAll(".orb")){
+      const orbBox=box(orb),label=orb.querySelector("b"),icon=orb.querySelector("svg");
+      if(!inside(orbBox,bounds))bad.push(orb.dataset.orb+" outside home");
+      if(overlap(orbBox,header)||overlap(orbBox,quick)||overlap(orbBox,ai)||overlap(orbBox,dock))bad.push(orb.dataset.orb+" overlaps interface");
+      if(overlap(box(label),face)||overlap(box(icon),face))bad.push(orb.dataset.orb+" obscured by portrait");
+      for(const rect of textRects(label)){
+        if(!inside(rect,orbBox))bad.push(orb.dataset.orb+" text outside sphere bounds");
+        if(document.documentElement.dataset.world==="signature"){
+          const cx=(orbBox.left+orbBox.right)/2,cy=(orbBox.top+orbBox.bottom)/2,rx=orbBox.width/2,ry=orbBox.height/2;
+          for(const x of [rect.left,rect.right])for(const y of [rect.top,rect.bottom]){
+            if(((x-cx)/rx)**2+((y-cy)/ry)**2>1.04)bad.push(orb.dataset.orb+" label crosses circular edge");
+          }
+        }
+      }
+    }
+    return [...new Set(bad)];
+  });
+  assert.deepEqual(failures,[],contextLabel+" layout integrity");
+}
 async function run(engine, device) {
   const browser = await engine.launch({headless:true});
   const context = await browser.newContext({...device,reducedMotion:"reduce",serviceWorkers:"block"});
@@ -32,10 +73,20 @@ async function run(engine, device) {
         assert.ok(bounds&&bounds.width>=44&&bounds.height>=44,world+" "+dir+" touch target");
         assert.ok(bounds.x>=-1&&bounds.y>=-1&&bounds.x+bounds.width<=viewport.width+1&&bounds.y+bounds.height<=viewport.height+1,world+" "+dir+" stays in viewport");
       }
+      await assertHomeLayout(page,world+" paused");
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      await page.waitForFunction(()=>document.documentElement.dataset.motion==="active");
+      for(const phase of [0,3500,7000,10500,14000,17500,21000,24500]) {
+        await page.evaluate(time=>{for(const orb of document.querySelectorAll(".orb"))for(const animation of orb.getAnimations()){animation.pause();animation.currentTime=time;}},phase);
+        await assertHomeLayout(page,world+" orbit phase "+phase);
+      }
+      await page.emulateMedia({reducedMotion:"reduce"});
+      await page.waitForFunction(()=>document.documentElement.dataset.motion==="paused");
       await page.reload({waitUntil:"domcontentloaded"});
       assert.equal(await page.locator("html").getAttribute("data-world"),world);
       await page.locator("#themeBtn").click();
       assert.equal(await page.locator("html").getAttribute("data-theme"),"day");
+      await assertHomeLayout(page,world+" day");
       await page.locator("#themeBtn").click();
       assert.equal(await page.locator("html").getAttribute("data-theme"),"");
       await page.locator("#openMenu").click();
@@ -79,7 +130,13 @@ async function run(engine, device) {
       const configured=await paid.nth(i).getAttribute("data-paylink");
       assert.ok(paymentLinks.includes(configured));
       assert.equal(await page.locator("#bookingPayButton").getAttribute("href"),configured);
-      await page.locator(".booking-close").click();
+      const close=page.locator(".booking-close");
+      const closeBox=await close.boundingBox(), view=page.viewportSize();
+      assert.ok(closeBox&&closeBox.x>=0&&closeBox.y>=0&&closeBox.width>=44&&closeBox.height>=44&&closeBox.x+closeBox.width<=view.width+1&&closeBox.y+closeBox.height<=view.height+1,"Booking close control stays reachable within the viewport");
+      await page.locator(".booking-panel-content").evaluate(el=>{el.scrollTop=el.scrollHeight});
+      const afterScroll=await close.boundingBox();
+      assert.ok(afterScroll&&Math.abs(afterScroll.y-closeBox.y)<2,"Booking close control remains stationary while content scrolls");
+      await close.click();
       await page.locator("#bookingModal.open").waitFor({state:"detached"});
     }
     await page.goto(BASE+"booking-confirmation.html");
@@ -101,4 +158,6 @@ async function run(engine, device) {
   await run(chromium,{viewport:{width:1280,height:900}});
   await run(chromium,{viewport:{width:360,height:640},isMobile:true,hasTouch:true,deviceScaleFactor:2});
   await run(webkit,devices["iPhone 13"]);
+  await run(webkit,{...devices["iPhone 13"],viewport:{width:390,height:665}});
+  await run(chromium,{viewport:{width:320,height:600},isMobile:true,hasTouch:true,deviceScaleFactor:2});
 })().catch(error=>{console.error(error);process.exitCode=1});
