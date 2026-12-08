@@ -1,59 +1,15 @@
-# OFFORKA OS v6.0 Production
+# Jerry Nnamdi Offorka — Interactive Digital Portfolio
+A static, mobile-first personal portfolio with an orbital homepage, four visual worlds, two parallel professional careers, six approved project case studies, three printable CVs and an enquiry composer.
 
-## Production Architecture
+## Architecture
+- Home: `index.html`, `css/home.css`, `js/home.js`.
+- Shared interior pages: `css/style.css`, `css/portfolio.css`, `css/worlds.css`, `js/main.js`, `js/world-switcher.js`.
+- Career routes: `careers.html`, `technology.html`, `human-development.html`.
+- Booking: `booking.html`, `js/booking-paid.js`, `booking-confirmation.html`. Existing Paystack links are service-specific. Static confirmation is not payment verification.
+- Jerry+: `functions/index.js`, `firebase.json`; source for the existing Firebase HTTP function. Do not expose or commit credentials.
+- Offline cache: `sw.js`. Public discovery: `sitemap.xml`, `robots.txt`. Privacy: `privacy.html`.
 
-### Homepage is isolated
-- `index.html`
-- `css/home.css`
-- `js/home.js`
+## Checks
+Run `node --test tests/*.test.cjs` with Node 22. The GitHub Actions release checks also exercise Chromium desktop/mobile and WebKit mobile emulation using the local static site; external payment and AI services are not invoked. See `PRODUCTION_CHECKLIST.md` for deployment, actual device, payment, AI and SEO acceptance steps.
 
-This protects the cinematic homepage, analog joystick, intro sequence, background composition, and premium OS experience from inner-page edits.
-
-### Inner pages share one system
-- `css/style.css`
-- `js/main.js`
-
-Used by:
-- `about.html`
-- `speaking.html`
-- `consulting.html`
-- `media.html`
-- `speakout.html`
-- `booking.html`
-- `contact.html`
-- `booking-confirmation.html`
-
-### Booking engine
-- `booking.html`
-- `booking-confirmation.html`
-- `css/booking-paid.css`
-- `js/booking-paid.js`
-
-Replace these placeholders:
-- `PASTE_PAYSTACK_PRIVATE_CONSULTATION_LINK_HERE`
-- `PASTE_PAYSTACK_LEADERSHIP_ADVISORY_LINK_HERE`
-- `PASTE_PAYSTACK_MENTAL_HEALTH_ADVISORY_LINK_HERE`
-- `PASTE_CALENDLY_OR_GOOGLE_CALENDAR_BOOKING_LINK_HERE`
-
-### Jerry+ AI
-- Frontend modal is active.
-- Firebase function scaffold remains in `/functions`.
-- AI will work after backend deployment and API key configuration.
-
-### Required images
-Place these in `/images`:
-- `jerry-profile.jpg`
-- `jerry-background.webp`
-
-## v6.0 Production Improvements
-- Premium mobile-first OS behavior
-- Four-dot menu retained and stabilized
-- Cinematic mobile background correction
-- Stronger day-mode contrast
-- Paid booking page with protected appointment flow
-- Jerry+ AI modal retained
-- Donation flow retained
-- MindCheck link retained
-- Escape-key overlay closing
-- Placeholder-link guard
-- Reduced-motion support
+The repository is public. Do not add private CV documents, secret keys, unapproved client records, identifiable school participant data or confidential internal reports. Consult `DESIGN-STANDARD.md` for owner-approved design and content requirements.
