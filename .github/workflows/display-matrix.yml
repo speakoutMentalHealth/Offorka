@@ -1,0 +1,54 @@
+name: Full portfolio display matrix
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'css/**'
+      - 'js/**'
+      - 'tests/display-matrix.cjs'
+      - '.github/workflows/display-matrix.yml'
+      - 'sitemap.xml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: display-matrix-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  displays:
+    name: Display — ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compact, iphone, tablet, landscape, laptop, desktop]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-save --ignore-scripts playwright@1.65.2
+          "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps ${{ contains(fromJSON('["iphone","tablet","landscape"]'),matrix.profile) && 'webkit' || 'chromium' }}
+      - name: Check display matrix
+        env:
+          DISPLAY_PROFILE: ${{ matrix.profile }}
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/display-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/portfolio-browser/node_modules" node tests/display-matrix.cjs
+      - name: Preserve screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-display-${{ matrix.profile }}
+          path: display-evidence/
+          retention-days: 7
+          if-no-files-found: warn
