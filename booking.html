@@ -62,21 +62,7 @@
       <section class="section glass scope-note"><span class="section-kicker">Professional Scope</span><h3>Mental-health services on this platform are educational and advisory.</h3><p>They are not presented as emergency, psychiatric, diagnostic or psychotherapy services. Anyone in immediate danger should use appropriate local emergency or clinical support.</p></section>
 
     </section>
-    <section class="booking-modal" id="bookingModal" aria-hidden="true">
-      <button class="booking-backdrop" data-close-booking type="button" aria-label="Close booking"></button>
-      <article class="booking-panel">
-        <button class="booking-close" data-close-booking type="button" aria-label="Close booking">×</button>
-        <span class="section-kicker">Confirm Service</span>
-        <h2 id="bookingService">Private Consultation</h2>
-        <p id="bookingMeta">For a session · N25,000</p>
-        <div class="booking-warning">
-          <strong>Secure payment required</strong>
-          <p>You will open the payment page for your selected service. Keep your receipt. Payment and availability must be verified before an appointment is confirmed.</p>
-        </div>
-        <a class="btn primary" id="bookingPayButton" aria-disabled="true" target="_blank" rel="noopener noreferrer">Proceed to Payment</a>
-        <button class="btn" data-close-booking type="button">Choose Another Service</button>
-      </article>
-    </section>
+    
 
     <nav class="dock">
       <a href="about.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.8-4.2 5-6 8-6s6.2 1.8 8 6"/></svg><span>About</span></a>
@@ -98,6 +84,20 @@
       </article>
     </section>
   </main>
+<section class="booking-modal" id="bookingModal" aria-hidden="true">
+      <button class="booking-backdrop" data-close-booking type="button" aria-label="Close booking"></button>
+      <article class="booking-panel">
+        <div class="booking-panel-header"><span class="section-kicker">Confirm Service</span><button class="booking-close" data-close-booking type="button" aria-label="Close booking">×</button></div><div class="booking-panel-content">
+        <h2 id="bookingService">Private Consultation</h2>
+        <p id="bookingMeta">For a session · N25,000</p>
+        <div class="booking-warning">
+          <strong>Secure payment required</strong>
+          <p>You will open the payment page for your selected service. Keep your receipt. Payment and availability must be verified before an appointment is confirmed.</p>
+        </div>
+        <a class="btn primary" id="bookingPayButton" aria-disabled="true" target="_blank" rel="noopener noreferrer">Proceed to Payment</a>
+        <button class="btn" data-close-booking type="button">Choose Another Service</button>
+      </div></article>
+    </section>
   <script src="js/main.js"></script>
   <script src="js/booking-paid.js"></script>
 </body>
