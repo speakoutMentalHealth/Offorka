@@ -3,7 +3,7 @@
 "use strict";
 const form=document.getElementById("engagementForm");
 if(!form)return;
-const service=form.elements.service;
+const service=form.elements.namedItem("service");
 const allowed=["technology","speaking","training","partnership","media","consulting","concierge"];
 const requested=new URLSearchParams(location.search).get("service");
 if(allowed.includes(requested))service.value=requested;
@@ -14,7 +14,7 @@ form.addEventListener("input",invalidate);
 form.addEventListener("submit",event=>{
 event.preventDefault();
 if(!form.reportValidity())return;
-const name=String(form.elements.name.value).trim(),organization=String(form.elements.organization.value).trim(),details=String(form.elements.details.value).trim(),timeline=String(form.elements.timeline.value).trim();
+const name=String(form.elements.namedItem("name").value).trim(),organization=String(form.elements.namedItem("organization").value).trim(),details=String(form.elements.namedItem("details").value).trim(),timeline=String(form.elements.namedItem("timeline").value).trim();
 if(!name||!details){status.textContent="Please enter your name and a brief description.";return}
 if(!allowed.includes(service.value)){status.textContent="Choose an engagement type.";return}
 const label=service.options[service.selectedIndex].text;
@@ -28,4 +28,5 @@ preview.focus({preventScroll:false});
 document.getElementById("engagementCopy")?.addEventListener("click",async()=>{
 try{await navigator.clipboard.writeText(preview.textContent);status.textContent="Draft copied."}catch{status.textContent="Copy is unavailable. Select the draft text manually or use email or WhatsApp."}
 });
+form.hidden=false;
 })();
