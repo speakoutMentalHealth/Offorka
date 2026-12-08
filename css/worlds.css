@@ -291,3 +291,146 @@ body:has(.os){height:auto;overflow-x:hidden;overflow-y:auto}
 }
 /* Correct invalid pseudo-element selectors in the previous reduced-motion layer. */
 html[data-motion="paused"] .os .hub::before,html[data-motion="paused"] .os .hub::after{animation:none!important}
+
+/* Display quality system — scoped to existing interior pages.
+   No change to the four-world orbital art or animation. */
+html:has(.inner-app){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.inner-app{--reading-width:1120px;--page-gutter:clamp(12px,3vw,28px);padding-inline:var(--page-gutter);padding-top:calc(16px + var(--safe-top));padding-bottom:calc(112px + var(--safe-bottom))}
+.inner-app:not(:has(.dock,.bottom-dock)){padding-bottom:calc(32px + var(--safe-bottom))}
+.inner-app:has(.ask-jerry,.donate-float):has(.bottom-dock,.dock){padding-bottom:calc(160px + var(--safe-bottom))}
+.inner-app .page-top{width:100%;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;margin-bottom:20px;align-items:center}
+.inner-app .page-brand{min-width:0}
+.inner-app .page-brand h1{font-size:clamp(16px,3.7vw,24px)!important;line-height:1.18;letter-spacing:-.035em}
+.inner-app .page-brand p{font-size:clamp(11px,2.6vw,13px)!important;line-height:1.35;letter-spacing:.025em;text-transform:none;overflow-wrap:anywhere}
+.inner-app .page-theme,.inner-app .back-btn,.inner-app .theme-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+.inner-app .ux-page-actions{margin:-6px auto 16px}
+.inner-app .ux-page-actions .ux-motion{max-width:100%;white-space:normal}
+.inner-app :is(.page-shell,.page-wrap,.portfolio-page){width:100%;max-width:var(--reading-width);min-width:0}
+.inner-app :is(.hero,.section,.page-hero,.page-card,.portfolio-card,.card,.process,.feature,.paid-card){min-width:0;padding:clamp(15px,3.6vw,28px)}
+.inner-app :is(.hero,.portfolio-hero,.page-hero){padding:clamp(20px,4.5vw,48px)}
+.inner-app :is(.hero h2,.portfolio-hero h2,.page-hero h2){font-size:clamp(1.8rem,5.6vw,3.8rem)!important;line-height:1.12;letter-spacing:-.045em;overflow-wrap:break-word;max-width:23ch}
+.inner-app :is(.section h3,.page-card h3){font-size:clamp(1.35rem,4.2vw,2.1rem);line-height:1.24;letter-spacing:-.028em}
+.inner-app :is(.card h4,.portfolio-card h3,.portfolio-card h4,.process h4,.paid-card h3){line-height:1.24;letter-spacing:-.025em}
+.inner-app .paid-card h3{font-size:clamp(1.3rem,3.8vw,2rem)}
+.inner-app :is(.hero p,.page-hero p,.section p,.card p,.process p,.portfolio-card p,.page-card p){font-size:clamp(.94rem,1.8vw,1.04rem);line-height:1.65}
+.inner-app :is(.hero-inner,.grid,.page-grid,.feature-grid,.portfolio-grid,.engagement-fields,.project-journey,.actions)>*{min-width:0}
+.inner-app .hero-inner{grid-template-columns:minmax(0,1fr);gap:20px}
+.inner-app .hero-visual{min-width:0;min-height:180px}
+.inner-app :is(.grid.three,.grid.four,.page-grid,.feature-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.inner-app .paid-services{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.inner-app .paid-card.premium::before{position:static;align-self:flex-start;margin-bottom:10px;max-width:100%}
+.inner-app .paid-card{min-height:0}
+.inner-app .paid-card>span{line-height:1.4}
+.inner-app .paid-card :is(a,button){min-height:48px;padding:10px 12px;overflow-wrap:anywhere}
+.inner-app .actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.inner-app .actions .btn,.inner-app .btn{min-height:44px;max-width:100%;padding:10px 14px;line-height:1.3;overflow-wrap:anywhere}
+.inner-app .btn.primary,.inner-app .project-feature .actions .primary{color:#07111f}
+.inner-app :is(img,video,iframe){max-width:100%}
+.inner-app img{object-fit:contain}
+.inner-app .authority-hero img{object-fit:cover}
+.inner-app .portfolio-nav{gap:7px}
+.inner-app .portfolio-nav a{min-width:0;max-width:100%;line-height:1.3;padding:9px 12px;white-space:normal;overflow-wrap:anywhere}
+.inner-app .project-map-label{position:static;justify-self:end;max-width:100%;line-height:1.3;letter-spacing:.1em}
+.inner-app .portfolio-card .project-map{height:auto;min-height:190px;gap:10px}
+.inner-app .project-mark{font-size:clamp(1.9rem,6vw,2.4rem)}
+.inner-app .project-map-flow span{min-height:36px;font-size:.76rem}
+.inner-app .project-journey summary,.inner-app .authority-credential summary{overflow-wrap:anywhere}
+.inner-app :is(input,select,textarea){min-width:0;max-width:100%;font-size:16px}
+.inner-app .dock,.inner-app .bottom-dock{width:min(calc(100% - 20px),720px);left:50%;right:auto;transform:translateX(-50%);height:72px;padding:5px;gap:2px}
+.inner-app :is(.dock,.bottom-dock) :is(a,button){min-width:0;min-height:44px;flex-direction:column;gap:4px;padding:4px 2px}
+.inner-app :is(.dock,.bottom-dock) svg{width:21px;height:21px;flex-shrink:0}
+.inner-app :is(.dock,.bottom-dock) span{max-width:100%;font-size:clamp(9px,2.5vw,12px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.inner-app :is(.ask-jerry,.donate-float){max-width:calc(50% - 16px);height:48px;min-height:44px;padding:6px 10px;font-size:.8rem;line-height:1.2}
+.inner-app .ask-jerry .bubble{flex:0 0 26px;width:26px;height:26px}
+html[data-theme="day"] .inner-app :is(.dock,.bottom-dock){background:rgba(242,248,253,.96);border-color:#839bb4}
+html[data-theme="day"] .inner-app :is(.dock,.bottom-dock) :is(a,button){color:#243e56}
+html[data-theme="day"] .inner-app :is(.dock,.bottom-dock) .active{color:#10263e;background:#cedfec}
+html[data-theme="day"] .inner-app .feature{border-color:#b4c5d5;background:#f7faff99}
+html[data-theme="day"] .inner-app .card{border-color:#b4c5d5;background:#f7faffb0}
+/* The chat sheet keeps its close control accessible even with a long response. */
+.inner-app .ai-modal{height:100dvh;visibility:hidden}
+.inner-app .ai-modal.open{visibility:visible}
+.inner-app .ai-card{
+  max-height:calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
+  width:min(calc(100% - 24px),520px);bottom:calc(12px + var(--safe-bottom));
+  padding:clamp(14px,4vw,22px);overscroll-behavior:contain;overflow:auto;
+  overflow-wrap:anywhere;scroll-padding:12px
+}
+.inner-app .ai-card .modal-close{position:sticky;top:0;float:right;z-index:4;display:grid;place-items:center;width:44px;height:44px;background:#24374c;color:#fff;font-size:1.3rem;line-height:1}
+.inner-app .ai-card h2{font-size:clamp(1.45rem,5vw,1.9rem);line-height:1.2}
+.inner-app .ai-card .ai-form{grid-template-columns:minmax(0,1fr);gap:8px}
+.inner-app .ai-card .ai-form .send-btn{min-height:44px}
+.inner-app .ai-card .ai-message{max-width:100%;font-size:.9rem;line-height:1.5}
+.inner-app .ai-card .ai-messages{max-height:min(230px,36dvh)}
+.inner-app .ai-card .ai-form textarea{width:100%;min-height:72px}
+.inner-app .drawer-panel,.inner-app .launcher-grid{max-height:calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom));overflow:auto;overscroll-behavior:contain}
+@media(min-width:780px){.inner-app .hero-inner:has(.hero-visual){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media(max-width:480px){
+  .inner-app .portfolio-nav a{font-size:.79rem}
+  .inner-app .portfolio-hero.authority-hero{grid-template-columns:minmax(0,1fr)}
+  .inner-app .project-map-flow{grid-template-columns:minmax(0,1fr)}
+  .inner-app .hero-visual{min-height:170px}
+  .inner-app .page-top{gap:5px}
+}
+@media(max-height:450px){.inner-app .ai-card .ai-messages{max-height:110px}}
+
+/* Interior-only refinement based on the owner's physical iPhone screenshots.
+   The dock sits in a reserved region, not on top of the scrolling page. */
+body.interior-shell{height:100dvh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:var(--bg)}
+body.interior-shell>main.inner-app{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;padding-bottom:24px;scroll-padding-block:12px 24px}
+.interior-bottom{position:relative;z-index:55;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;padding:6px 10px calc(6px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.interior-bottom :is(.dock,.bottom-dock){position:static;inset:auto;transform:none;grid-column:1/-1;justify-self:center;width:min(100%,720px);height:66px;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;gap:2px;border-radius:21px}
+.interior-bottom :is(.dock,.bottom-dock) :is(a,button){display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:44px;gap:4px;padding:3px 1px;border-radius:15px;text-align:center}
+.interior-bottom :is(.dock,.bottom-dock) svg{width:21px;height:21px;flex:none}
+.interior-bottom :is(.dock,.bottom-dock) span{display:block;font-size:clamp(10px,2.65vw,12px);line-height:1.15;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-transform:none;font-weight:650}
+.interior-bottom :is(.ask-jerry,.donate-float){position:static;inset:auto;max-width:none;width:auto;height:auto;min-height:44px;justify-content:center;gap:6px;font-size:12px;padding:6px 10px}
+.interior-bottom .ask-jerry{grid-column:2}
+.interior-bottom .donate-float{grid-column:1}
+.interior-bottom :is(.dock,.bottom-dock) :is(a,button):focus-visible{outline-offset:-2px}
+html[data-theme="day"] .interior-bottom :is(.dock,.bottom-dock){background:#f2f8fdf5;border-color:#839bb4}
+html[data-theme="day"] .interior-bottom :is(.dock,.bottom-dock) :is(a,button){color:#243e56}
+html[data-theme="day"] .interior-bottom :is(.dock,.bottom-dock) .active{color:#10263e;background:#cedfec}
+.inner-app .interior-preferences{margin:22px 0 0;justify-content:flex-end}
+.inner-app .interior-preferences .ux-motion{font-size:12px;min-height:44px;box-shadow:none}
+.inner-app .hero .eyebrow,.inner-app .portfolio-hero .eyebrow,.inner-app .page-hero .eyebrow{font-size:clamp(10px,2.6vw,12px);line-height:1.4;letter-spacing:.075em}
+.inner-app :is(.hero h2,.portfolio-hero h2,.page-hero h2){font-size:clamp(1.65rem,5.2vw,3.4rem)!important;line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+.inner-app .hero p,.inner-app .page-hero p,.inner-app .portfolio-hero p{font-size:clamp(.94rem,1.8vw,1.04rem);line-height:1.58;margin-block:10px}
+.inner-app .hero-visual{min-height:140px}
+.inner-app .hero-visual .hero-orb{flex-shrink:0}
+.inner-app .hero .actions{margin-top:14px}
+@media(max-width:779px){
+ .inner-app .page-top{margin-bottom:14px}
+ .inner-app :is(.hero,.portfolio-hero,.page-hero){padding:18px;border-radius:24px}
+ .inner-app .hero-inner{gap:14px}
+ .inner-app .hero-inner:has(.hero-visual:not(:has(img))) .hero-visual{display:none}
+ .inner-app .hero-inner:has(.hero-visual img) .hero-visual{grid-row:1;min-height:0;background:none;border:0;border-radius:0;justify-items:start}
+ .inner-app .hero-inner:has(.hero-visual img) .hero-orb{width:76px;height:76px;animation:none}
+ .inner-app .hero-inner:has(.hero-visual img) .hero-orb img{display:block}
+ .inner-app .hero .actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:8px}
+ .inner-app .hero .actions .btn{font-size:.84rem;min-height:44px;padding:8px 10px}
+ .inner-app .portfolio-hero.authority-hero{gap:14px}
+ .inner-app .authority-hero figure img{width:100px}
+}
+@media(max-width:350px){
+ .interior-bottom :is(.dock,.bottom-dock) span{font-size:10px}
+ .interior-bottom :is(.dock,.bottom-dock) svg{width:19px;height:19px}
+ .inner-app :is(.hero,.portfolio-hero,.page-hero){padding:15px}
+}
+/* Interior AI: bounded viewport sheet; only the conversation region scrolls. */
+.interior-ai.ai-modal{position:fixed;inset:auto 0 auto 0;top:var(--chat-viewport-top,0px);height:var(--chat-viewport-height,100dvh);width:100%;z-index:150;display:grid;grid-template-rows:minmax(0,1fr);align-items:end;justify-items:center;box-sizing:border-box;padding:calc(8px + var(--safe-top)) 10px calc(8px + var(--safe-bottom));visibility:hidden;overflow:hidden}
+.interior-ai.ai-modal.open{visibility:visible}
+.interior-ai .ai-card{position:relative;left:auto;bottom:auto;width:min(100%,560px);height:min(100%,590px);max-height:100%;min-height:0;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:clamp(12px,3vw,20px);overflow:hidden;transform:translateY(12px) scale(.98);border-radius:25px}
+.interior-ai.ai-modal.open .ai-card{transform:none}
+.interior-chat-header{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;align-items:center;gap:9px;padding-bottom:8px;border-bottom:1px solid #ffffff26}
+.interior-chat-header .ai-avatar{width:36px;height:36px;font-size:13px;flex:none}
+.interior-chat-header h2{margin:0;font-size:clamp(1.15rem,4.2vw,1.45rem);line-height:1.2;color:#fff}
+.interior-chat-header .modal-close{position:static;display:grid;place-items:center;width:44px;height:44px;background:#ffffff16;color:#fff;font-size:21px;line-height:1}
+.interior-chat-body{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding:6px}
+.interior-chat-body>p{font-size:.83rem;line-height:1.45;margin:3px 0 8px}
+.interior-chat-body .ai-messages{min-height:0;max-height:none;overflow:visible;margin:0;gap:8px}
+.interior-chat-body .ai-message{font-size:.9rem;line-height:1.5;max-width:100%;overflow-wrap:anywhere;padding:10px 12px}
+.interior-ai .ai-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px;margin:0;min-width:0;padding-top:8px;border-top:1px solid #ffffff26}
+.interior-ai .ai-form .ai-privacy-note{grid-column:1/-1;font-size:11px!important;line-height:1.35!important;margin:0 0 2px;color:#e0eaf4}
+.interior-ai .ai-form textarea{width:100%;min-width:0;min-height:48px;height:56px;max-height:90px;font-size:16px;padding:10px;line-height:1.4;border-radius:13px}
+.interior-ai .ai-form .send-btn{height:56px;min-width:60px;min-height:44px;padding:8px 14px;border-radius:13px;align-self:end}
+@media(max-height:420px){.interior-ai .ai-card{padding:9px;gap:4px}.interior-chat-header{padding-bottom:4px}.interior-ai .ai-form{padding-top:4px;gap:4px}.interior-ai .ai-form textarea,.interior-ai .ai-form .send-btn{height:44px;min-height:44px}.interior-ai .ai-form .ai-privacy-note{font-size:10px!important}}
