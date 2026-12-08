@@ -105,7 +105,7 @@
     }));
     reflect();
     const focusable='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-    const dialogs=[...document.querySelectorAll("#menu,#profileSheet,#aiModal,#drawer")];
+    const dialogs=[...document.querySelectorAll("#menu,#profileSheet,#aiModal,#drawer,#bookingModal")];
     let active=null,returnFocus=null,blocked=[];
     function release(){for(const el of blocked)el.inert=false;blocked=[]}
     function sync(){
@@ -117,13 +117,13 @@
         if(!active)returnFocus=document.activeElement;
         active=next;
         next.setAttribute("role","dialog");next.setAttribute("aria-modal","true");
-        next.setAttribute("aria-label",({menu:"Portfolio navigation",profileSheet:"Professional profile",aiModal:"Jerry Plus assistant",drawer:"Navigation"})[next.id]);
+        next.setAttribute("aria-label",({menu:"Portfolio navigation",profileSheet:"Professional profile",aiModal:"Jerry Plus assistant",drawer:"Navigation",bookingModal:"Confirm service"})[next.id]);
         for(let node=next;node&&node!==document.body;node=node.parentElement){
           for(const sibling of node.parentElement?.children||[]){
             if(sibling!==node&&!sibling.inert&&!["SCRIPT","STYLE","LINK"].includes(sibling.tagName)){sibling.inert=true;blocked.push(sibling)}
           }
         }
-        const target=next.querySelector("textarea")||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a")||next.querySelector(focusable);
+        const target=next.querySelector("textarea")||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a,.booking-close")||next.querySelector(focusable);
         target?.focus({preventScroll:true});
       }else{
         active=null;
@@ -149,7 +149,7 @@
         else if(!e.shiftKey&&(document.activeElement===last||!active.contains(document.activeElement))){e.preventDefault();first.focus()}
       });
     }
-    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000});
+    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000;const form=el.closest("form");if(form&&!form.querySelector(".ai-privacy-note")){const note=document.createElement("p");note.className="ai-privacy-note";note.textContent="Your question is sent to an external AI service. Do not share medical details, private identifiers, payment information or confidential client data. Educational and portfolio guidance only.";note.id="aiPrivacyNotice";form.prepend(note);el.setAttribute("aria-describedby",note.id)}});
     document.querySelectorAll("#aiMessages").forEach(el=>{el.setAttribute("role","log");el.setAttribute("aria-live","polite");el.setAttribute("aria-relevant","additions text")});
     document.querySelectorAll(".ai-close,.modal-close,.ai-backdrop,.modal-backdrop").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Close Jerry Plus")});
     document.querySelectorAll(".back-btn").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Back to home")});

@@ -1,4 +1,4 @@
-const PAYSTACK_PAYMENT_LINK = "https://paystack.shop/pay/speakout";
+const ALLOWED_PAYMENT_LINKS = new Set(["https://paystack.shop/pay/public","https://paystack.shop/pay/institute","https://paystack.shop/pay/lets-talk"]);
 
 const bookingModal = document.querySelector("#bookingModal");
 const bookingService = document.querySelector("#bookingService");
@@ -14,10 +14,18 @@ document.querySelectorAll("[data-paid-booking]").forEach(button => {
     bookingService.textContent = service;
     bookingMeta.textContent = `${duration} · ${price}`;
 
-    bookingPayButton.href = PAYSTACK_PAYMENT_LINK;
-    bookingPayButton.textContent = "Proceed to Payment";
+    const paylink = button.dataset.paylink;
+    if (!ALLOWED_PAYMENT_LINKS.has(paylink)) {
+      bookingPayButton.removeAttribute("href");
+      bookingPayButton.textContent = "Payment link unavailable";
+      bookingPayButton.setAttribute("aria-disabled","true");
+    } else {
+      bookingPayButton.href = paylink;
+      bookingPayButton.removeAttribute("aria-disabled");
+    }
+    if (ALLOWED_PAYMENT_LINKS.has(paylink)) bookingPayButton.textContent = "Proceed to Payment";
     bookingPayButton.setAttribute("target", "_blank");
-    bookingPayButton.setAttribute("rel", "noopener");
+    bookingPayButton.setAttribute("rel", "noopener noreferrer");
 
     bookingPayButton.onclick = null;
 

@@ -182,3 +182,10 @@ html[data-theme="day"] .inner-app .btn:not(.primary){background:#f2f7fc;border-c
 /* Compact-height and landscape access: scroll the original composition, not a new layout. */
 @media(max-height:520px){body:has(.os){height:auto;overflow:auto}.os{height:740px;min-height:100dvh}.os .hub{--size:min(72vw,300px);top:46%}.os .joystick{width:136px;height:136px}.os .orb{width:76px;height:76px}.os .ask-jerry{right:16px}.os .quick-actions{bottom:135px}}
 @media(prefers-reduced-motion:reduce){.os *,.os *::before,.os *::after,.intro *,.intro *::before,.intro *::after,.inner-app *,.inner-app *::before,.inner-app *::after{animation-play-state:paused!important;transition-duration:0s!important;scroll-behavior:auto!important}.os .orb{animation:none!important}.os .orb-up{transform:translate(-50%,-50%) translateY(calc(var(--size)*-.47))}.os .orb-right{transform:translate(-50%,-50%) translateX(calc(var(--size)*.47))}.os .orb-down{transform:translate(-50%,-50%) translateY(calc(var(--size)*.47))}.os .orb-left{transform:translate(-50%,-50%) translateX(calc(var(--size)*.47))}}
+
+/* Production safeguards and response readability. */
+.ai-privacy-note{grid-column:1/-1;font-size:.78rem!important;line-height:1.5!important;color:#d9e7f5;margin:4px 0 8px;max-width:65ch}
+html[data-theme="day"] .inner-app .ai-privacy-note{color:#d9e7f5}
+.ai-form button:disabled{opacity:.65;cursor:wait}
+#bookingPayButton[aria-disabled="true"]{pointer-events:none;opacity:.6}
+.ai-message{overflow-wrap:anywhere;white-space:pre-wrap}
