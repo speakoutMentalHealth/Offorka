@@ -105,7 +105,7 @@
     }));
     reflect();
     const focusable='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-    const dialogs=[...document.querySelectorAll("#menu,#profileSheet,#aiModal,#drawer")];
+    const dialogs=[...document.querySelectorAll("#menu,#profileSheet,#aiModal,#drawer,#bookingModal")];
     let active=null,returnFocus=null,blocked=[];
     function release(){for(const el of blocked)el.inert=false;blocked=[]}
     function sync(){
@@ -117,13 +117,13 @@
         if(!active)returnFocus=document.activeElement;
         active=next;
         next.setAttribute("role","dialog");next.setAttribute("aria-modal","true");
-        next.setAttribute("aria-label",({menu:"Portfolio navigation",profileSheet:"Professional profile",aiModal:"Jerry Plus assistant",drawer:"Navigation"})[next.id]);
+        next.setAttribute("aria-label",({menu:"Portfolio navigation",profileSheet:"Professional profile",aiModal:"Jerry Plus assistant",drawer:"Navigation",bookingModal:"Confirm service"})[next.id]);
         for(let node=next;node&&node!==document.body;node=node.parentElement){
           for(const sibling of node.parentElement?.children||[]){
             if(sibling!==node&&!sibling.inert&&!["SCRIPT","STYLE","LINK"].includes(sibling.tagName)){sibling.inert=true;blocked.push(sibling)}
           }
         }
-        const target=next.querySelector("textarea")||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a")||next.querySelector(focusable);
+        const target=next.querySelector("textarea")||next.querySelector(".menu-panel a,.sheet-close,.modal-close,.drawer-panel a,.booking-close")||next.querySelector(focusable);
         target?.focus({preventScroll:true});
       }else{
         active=null;
