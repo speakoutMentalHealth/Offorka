@@ -130,7 +130,13 @@ async function run(engine, device) {
       const configured=await paid.nth(i).getAttribute("data-paylink");
       assert.ok(paymentLinks.includes(configured));
       assert.equal(await page.locator("#bookingPayButton").getAttribute("href"),configured);
-      await page.locator(".booking-close").click();
+      const close=page.locator(".booking-close");
+      const closeBox=await close.boundingBox(), view=page.viewportSize();
+      assert.ok(closeBox&&closeBox.x>=0&&closeBox.y>=0&&closeBox.width>=44&&closeBox.height>=44&&closeBox.x+closeBox.width<=view.width+1&&closeBox.y+closeBox.height<=view.height+1,"Booking close control stays reachable within the viewport");
+      await page.locator(".booking-panel-content").evaluate(el=>{el.scrollTop=el.scrollHeight});
+      const afterScroll=await close.boundingBox();
+      assert.ok(afterScroll&&Math.abs(afterScroll.y-closeBox.y)<2,"Booking close control remains stationary while content scrolls");
+      await close.click();
       await page.locator("#bookingModal.open").waitFor({state:"detached"});
     }
     await page.goto(BASE+"booking-confirmation.html");
