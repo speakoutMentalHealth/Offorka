@@ -63,17 +63,17 @@
 
     </section>
     <section class="booking-modal" id="bookingModal" aria-hidden="true">
-      <button class="booking-backdrop" data-close-booking type="button"></button>
+      <button class="booking-backdrop" data-close-booking type="button" aria-label="Close booking"></button>
       <article class="booking-panel">
-        <button class="booking-close" data-close-booking type="button">×</button>
+        <button class="booking-close" data-close-booking type="button" aria-label="Close booking">×</button>
         <span class="section-kicker">Confirm Service</span>
         <h2 id="bookingService">Private Consultation</h2>
         <p id="bookingMeta">For a session · N25,000</p>
         <div class="booking-warning">
           <strong>Secure payment required</strong>
-          <p>You will be redirected to Paystack. After successful payment, continue to select your appointment time.</p>
+          <p>You will open the payment page for your selected service. Keep your receipt. Payment and availability must be verified before an appointment is confirmed.</p>
         </div>
-        <a class="btn primary" id="bookingPayButton" href="https://paystack.shop/pay/speakout" target="_blank" rel="noopener">Proceed to Payment</a>
+        <a class="btn primary" id="bookingPayButton" aria-disabled="true" target="_blank" rel="noopener noreferrer">Proceed to Payment</a>
         <button class="btn" data-close-booking type="button">Choose Another Service</button>
       </article>
     </section>
