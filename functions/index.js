@@ -10,10 +10,14 @@ const SYSTEM_PROMPT = "You are Jerry+, the digital portfolio guide for Jerry Nna
 const WINDOW_MS = 60_000;
 const IP_LIMIT = 6;
 const INSTANCE_LIMIT = 24;
+const DAILY_INSTANCE_LIMIT = 150;
+let dailyWindow = {start:0,count:0};
 const MAX_BUCKETS = 512;
 const buckets = new Map();
 let instanceWindow = {start:0,count:0};
 function takeBudget(ip, now = Date.now()) {
+  if (now - dailyWindow.start >= 86_400_000) dailyWindow = {start:now,count:0};
+  if (dailyWindow.count >= DAILY_INSTANCE_LIMIT) return false;
   if (now - instanceWindow.start >= WINDOW_MS) instanceWindow = {start:now,count:0};
   if (instanceWindow.count >= INSTANCE_LIMIT) return false;
   for (const [key, bucket] of buckets) if (now - bucket.start >= WINDOW_MS) buckets.delete(key);
@@ -24,7 +28,7 @@ function takeBudget(ip, now = Date.now()) {
     bucket = {start:now,count:0}; buckets.set(key,bucket);
   }
   if (bucket.count >= IP_LIMIT) return false;
-  bucket.count++; instanceWindow.count++; return true;
+  bucket.count++; instanceWindow.count++; dailyWindow.count++; return true;
 }
 async function handler(req,res) {
   res.set("Cache-Control","no-store");
