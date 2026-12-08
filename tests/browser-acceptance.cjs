@@ -34,6 +34,10 @@ async function run(engine, device) {
       }
       await page.reload({waitUntil:"domcontentloaded"});
       assert.equal(await page.locator("html").getAttribute("data-world"),world);
+      await page.locator("#themeBtn").click();
+      assert.equal(await page.locator("html").getAttribute("data-theme"),"day");
+      await page.locator("#themeBtn").click();
+      assert.equal(await page.locator("html").getAttribute("data-theme"),"");
       await page.locator("#openMenu").click();
       await page.locator("#menu.open").waitFor();
       assert.ok(await page.locator("#worldPreference").isVisible());
@@ -56,6 +60,16 @@ async function run(engine, device) {
     assert.ok((await page.locator("#engagementWhatsApp").getAttribute("href")).includes("Mock%20visitor"));
     await page.locator("#engagementDetails").fill("Edited sample");
     assert.equal(await page.locator("#engagementHandoff").isVisible(),false);
+    await page.goto(BASE+"index.html");
+    await page.locator("#intro.done").waitFor({state:"attached"});
+    await page.locator(".ask-jerry[data-open-ai]").click();
+    await page.locator("#aiModal.open").waitFor();
+    assert.ok(await page.locator(".ai-privacy-note").isVisible());
+    await page.locator("#aiQuestion").fill("What are the two career pathways?");
+    await page.locator("#aiForm button[type=submit]").click();
+    await page.getByText("Test response; no external AI request made.",{exact:true}).waitFor();
+    await page.keyboard.press("Escape");
+    await page.locator("#aiModal.open").waitFor({state:"detached"});
     await page.goto(BASE+"booking.html");
     const paid=page.locator("[data-paid-booking]");
     assert.equal(await paid.count(),3);
