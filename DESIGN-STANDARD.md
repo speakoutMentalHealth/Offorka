@@ -17,3 +17,6 @@ Compare visual changes against the approved baseline on mobile and desktop. Reta
 
 ## Owner-approved adaptive environments
 Four visual worlds (Original Signature, Digital Universe, Emerald Prestige, Platinum Edition) may rotate on new browser tab sessions, not page reloads or ordinary navigation. Signature retains baseline styling; additional environments layer only atmosphere, surface materials, accent colors and lighting over the existing interface. No replacement layout or navigation. Existing light/night toggle remains independent. A manual fixed-world preference is available in the original menu. Browser session restoration or tab duplication may preserve session storage; storage restrictions can prevent automatic rotation. Do not use unload events, tracking, timers or a database to infer tab closure. The printable CV keeps its original document styling.
+
+## Evergreen impact content
+Public portfolio pages and Jerry+ should describe expanding participation and institutional partnerships qualitatively. Do not publish changing headcounts, registration totals or school counts as standing impact metrics without an approved, dated and maintained source. Preserve historical dates and distinguish planned engagement from delivered programmes. Keep detailed historical figures in appropriate dated internal reports.
