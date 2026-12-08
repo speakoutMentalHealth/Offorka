@@ -189,3 +189,102 @@ html[data-theme="day"] .inner-app .ai-privacy-note{color:#d9e7f5}
 .ai-form button:disabled{opacity:.65;cursor:wait}
 #bookingPayButton[aria-disabled="true"]{pointer-events:none;opacity:.6}
 .ai-message{overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* Orbital layout repair: coordinate the stage, labels and bottom controls.
+   The original art direction, four paths and animated orbital behavior remain. */
+html:has(.os){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body:has(.os){height:auto;overflow-x:hidden;overflow-y:auto}
+.os{
+  --home-height:max(600px,100dvh);
+  --header-space:calc(90px + var(--safe-top));
+  --footer-space:calc(150px + var(--safe-bottom));
+  --orb-size:clamp(80px,22vw,94px);
+  --portrait-size:clamp(106px,35vw,146px);
+  --action-row-bottom:calc(88px + var(--safe-bottom));
+  width:100%;height:var(--home-height);min-height:var(--home-height);
+}
+.os .topbar{grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;left:12px;right:12px;align-items:center}
+.os .icon-btn{width:46px;height:46px}
+.os .identity{min-width:0;padding:0}
+.os .identity h1{font-size:clamp(15px,4.5vw,22px);line-height:1.12;letter-spacing:-.04em;overflow-wrap:normal}
+.os .identity small{font-size:9px;line-height:1.25;letter-spacing:.14em}
+.os .identity p{display:block;margin:5px 0 0;font-size:10px;line-height:1.25;letter-spacing:0;text-transform:none;overflow-wrap:normal}
+.os .hub{
+  --size:min(calc(100vw - var(--orb-size) - 30px),calc(var(--home-height) - var(--header-space) - var(--footer-space) - var(--orb-size) - 24px),350px);
+  top:calc((var(--home-height) + var(--header-space) - var(--footer-space))/2);
+  width:var(--size);height:var(--size);
+}
+.os .orb{
+  width:var(--orb-size);height:var(--orb-size);
+  padding:0;gap:3px;justify-content:center;align-items:center;
+}
+.os .orb svg{width:20px;height:20px;flex:0 0 20px;margin:0}
+.os .orb b{
+  flex:0 0 auto;display:block;width:calc(100% - 12px);max-width:calc(100% - 12px);
+  font-size:clamp(10px,2.6vw,12px);line-height:1.12;
+  letter-spacing:-.025em;text-transform:none;font-weight:850;
+  margin:0;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;
+}
+.os .orb-right b{font-size:clamp(9.5px,2.45vw,11px)}
+.os .orb em{display:none}
+.os .joystick{width:var(--portrait-size);height:var(--portrait-size)}
+.os .joy-face{inset:5px}
+.os .joy-face img{object-fit:cover;object-position:center top;transform:none}
+.os .joy-label{
+  bottom:4px;width:92%;max-width:168px;
+  padding:5px 3px;border-radius:10px;
+}
+.os .joy-label strong{font-size:10px;line-height:1.15;letter-spacing:0;text-transform:none}
+.os .joy-label small{font-size:9px;line-height:1.18;white-space:normal}
+.os .quick-actions{
+  left:12px;right:calc(108px + 12px);bottom:var(--action-row-bottom);
+  transform:none;width:auto;max-width:none;height:48px;padding:3px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;
+  border-radius:17px;align-items:stretch;
+}
+.os .quick-actions a,.os .quick-actions button{
+  min-width:0;min-height:40px;padding:3px 2px;font-size:11px;
+  line-height:1.15;white-space:normal;text-transform:none;letter-spacing:0;
+}
+.os .ask-jerry{
+  left:auto;right:12px;bottom:var(--action-row-bottom);
+  width:100px;height:48px;min-height:48px;padding:5px;gap:4px;
+  justify-content:center;align-items:center;
+}
+.os .ask-jerry>span{flex:0 0 26px;width:26px;height:26px;border-radius:9px}
+.os .ask-jerry b{font-size:11px;line-height:1.1;white-space:normal;text-align:left}
+.os .dock{height:68px;left:10px;right:10px;bottom:calc(9px + var(--safe-bottom));padding:5px;transform:none}
+.os .dock a,.os .dock button{min-width:0;min-height:44px;gap:3px}
+.os .dock span{font-size:10px;line-height:1.15;white-space:nowrap}
+.os .menu-panel .ux-motion{min-height:44px;border:1px solid var(--line);margin-top:6px}
+.os .menu-panel .ux-motion[aria-pressed="true"]{color:#f4c66b}
+@media(max-width:350px){
+  .os{--orb-size:80px;--portrait-size:110px}
+  .os .topbar{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;left:9px;right:9px}
+  .os .icon-btn{width:44px;height:44px}
+  .os .identity p{font-size:9px}
+  .os .orb b{font-size:10px}
+  .os .orb-right b{font-size:9.5px}
+  .os .quick-actions{left:8px;right:104px}
+  .os .quick-actions a,.os .quick-actions button{font-size:10px;padding-inline:1px}
+  .os .ask-jerry{right:8px;width:88px}
+  .os .ask-jerry b{font-size:10px}
+}
+@media(min-width:700px){
+  .os{--home-height:max(660px,100dvh);--orb-size:108px;--portrait-size:clamp(148px,calc(var(--home-height)*.23),215px)}
+  .os .hub{--size:min(calc(100vw - var(--orb-size) - 60px),calc(var(--home-height) - var(--header-space) - var(--footer-space) - var(--orb-size) - 24px),500px)}
+  .os .identity h1{font-size:24px}
+  .os .identity p{font-size:12px}
+  .os .orb svg{width:25px;height:25px;flex-basis:25px}
+  .os .orb b,.os .orb-right b{font-size:12px}
+  .os .joy-label{bottom:7px;padding:7px 6px;width:84%}
+  .os .joy-label strong{font-size:13px}
+  .os .joy-label small{font-size:11px}
+  .os .dock{left:50%;right:auto;width:min(620px,86vw);transform:translateX(-50%)}
+  .os .quick-actions{left:calc(50% - min(310px,43vw));right:auto;width:min(390px,55vw)}
+  .os .ask-jerry{right:calc(50% - min(310px,43vw));width:128px}
+  .os .quick-actions a,.os .quick-actions button,.os .ask-jerry b{font-size:13px}
+  .os .dock span{font-size:12px}
+}
+/* Correct invalid pseudo-element selectors in the previous reduced-motion layer. */
+html[data-motion="paused"] .os .hub::before,html[data-motion="paused"] .os .hub::after{animation:none!important}
