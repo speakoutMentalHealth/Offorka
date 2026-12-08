@@ -72,3 +72,98 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSelector, {once:true});
   else initSelector();
 }());
+
+/* Shared UX refinements: accessible motion and overlay management. */
+(function(){
+  "use strict";
+  if(typeof document.querySelectorAll!=="function")return;
+  const root=document.documentElement, motionKey="offorka-motion-paused";
+  const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let paused=false;
+  try{paused=localStorage.getItem(motionKey)==="true"}catch{}
+  function reflect(){
+    root.dataset.motion=paused||mq.matches?"paused":"active";
+    document.querySelectorAll("[data-motion-toggle]").forEach(b=>{
+      b.setAttribute("aria-pressed",String(paused||mq.matches));
+      b.textContent=mq.matches?"Motion off (system)":paused?"Resume motion":"Pause motion";
+      b.disabled=mq.matches;
+    });
+  }
+  reflect();
+  mq.addEventListener?.("change",reflect);
+  function init(){
+    const header=document.querySelector(".page-top");
+    if(header&&!document.querySelector("[data-motion-toggle]")){
+      const row=document.createElement("div");
+      row.className="ux-page-actions";
+      const b=document.createElement("button");
+      b.type="button";b.dataset.motionToggle="";b.className="ux-motion";
+      row.append(b);header.after(row);
+    }
+    document.querySelectorAll("[data-motion-toggle]").forEach(b=>b.addEventListener("click",()=>{
+      paused=!paused;try{localStorage.setItem(motionKey,String(paused))}catch{}reflect();
+    }));
+    reflect();
+    const focusable='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    const dialogs=[...document.querySelectorAll("#menu,#profileSheet,#aiModal,#drawer")];
+    let active=null,returnFocus=null,blocked=[];
+    function release(){for(const el of blocked)el.inert=false;blocked=[]}
+    function sync(){
+      const next=dialogs.find(el=>el.classList.contains("open")&&el.getAttribute("aria-hidden")!=="true")||null;
+      for(const el of dialogs)el.inert=el!==next;
+      if(next===active)return;
+      release();
+      if(next){
+        if(!active)returnFocus=document.activeElement;
+        active=next;
+        next.setAttribute("role","dialog");next.setAttribute("aria-modal","true");
+        next.setAttribute("aria-label",({menu:"Portfolio navigation",profileSheet:"Professional profile",aiModal:"Jerry Plus assistant",drawer:"Navigation"})[next.id]);
+        for(let node=next;node&&node!==document.body;node=node.parentElement){
+          for(const sibling of node.parentElement?.children||[]){
+            if(sibling!==node&&!sibling.inert&&!["SCRIPT","STYLE","LINK"].includes(sibling.tagName)){sibling.inert=true;blocked.push(sibling)}
+          }
+        }
+        const target=next.querySelector("textarea")||next.querySelector(focusable);
+        target?.focus({preventScroll:true});
+      }else{
+        active=null;
+        if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+        returnFocus=null;
+      }
+    }
+    if(dialogs.length){
+      const observer=new MutationObserver(sync);
+      for(const el of dialogs)observer.observe(el,{attributes:true,attributeFilter:["class","aria-hidden"]});
+      sync();
+      document.addEventListener("keydown",e=>{
+        if(!active)return;
+        if(e.key==="Escape"){
+          e.preventDefault();
+          active.classList.remove("open");active.setAttribute("aria-hidden","true");return;
+        }
+        if(e.key!=="Tab")return;
+        const items=[...active.querySelectorAll(focusable)].filter(x=>!x.inert&&x.getClientRects().length);
+        if(!items.length){e.preventDefault();return}
+        const first=items[0],last=items[items.length-1];
+        if(e.shiftKey&&(document.activeElement===first||!active.contains(document.activeElement))){e.preventDefault();last.focus()}
+        else if(!e.shiftKey&&(document.activeElement===last||!active.contains(document.activeElement))){e.preventDefault();first.focus()}
+      });
+    }
+    document.querySelectorAll("#aiQuestion").forEach(el=>{el.setAttribute("aria-label","Question for Jerry Plus");el.maxLength=2000});
+    document.querySelectorAll("#aiMessages").forEach(el=>{el.setAttribute("role","log");el.setAttribute("aria-live","polite");el.setAttribute("aria-relevant","additions text")});
+    document.querySelectorAll(".ai-close,.ai-backdrop,.modal-backdrop").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Close Jerry Plus")});
+    document.querySelectorAll(".back-btn").forEach(el=>{if(!el.getAttribute("aria-label"))el.setAttribute("aria-label","Back to home")});
+    document.querySelectorAll(".page-theme,.theme-action").forEach(el=>el.setAttribute("aria-label","Switch light or dark appearance"));
+    document.querySelectorAll(".dock,.bottom-dock").forEach(nav=>{
+      const path=location.pathname.split("/").pop()||"index.html";
+      nav.querySelectorAll("a[href]").forEach(link=>{
+        const current=link.getAttribute("href")===path;link.classList.toggle("active",current);
+        if(current)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+      });
+    });
+    function visibility(){root.dataset.pageHidden=String(document.hidden)}
+    document.addEventListener("visibilitychange",visibility);visibility();
+    window.addEventListener("pageshow",reflect);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+}());
