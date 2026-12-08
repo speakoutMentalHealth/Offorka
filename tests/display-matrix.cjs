@@ -59,6 +59,21 @@ async function inspect(page,isHome){
     for(const img of document.images){
       if(visible(img)&&img.complete&&img.naturalWidth===0)problems.push("Image failed: "+img.getAttribute("src"));
     }
+    if(document.body.classList.contains("interior-shell")){
+      const main=document.querySelector("main.inner-app"),footer=document.querySelector(".interior-bottom"),dock=footer?.querySelector(".dock,.bottom-dock");
+      const mr=main.getBoundingClientRect(),fr=footer?.getBoundingClientRect();
+      if(!fr||mr.bottom>fr.top+1||fr.bottom>innerHeight+2)problems.push("Interior navigation overlaps content or leaves viewport");
+      if(!dock||!visible(dock))problems.push("Interior navigation missing");
+      else for(const item of dock.querySelectorAll("a,button")){
+        const b=item.getBoundingClientRect(),i=item.querySelector("svg")?.getBoundingClientRect(),t=item.querySelector("span")?.getBoundingClientRect();
+        if(b.height<43||b.width<43)problems.push("Dock touch target too small");
+        if(i&&t&&(i.bottom>t.top+1||t.left<b.left-1||t.right>b.right+1||t.bottom>b.bottom+1))problems.push("Dock icon and label not vertically contained");
+      }
+      if(width<=500&&innerHeight>=600&&/\/(about|speakout|contact)\.html$/.test(location.pathname)){
+        const primary=main.querySelector(".hero .actions .primary")?.getBoundingClientRect();
+        if(primary&&primary.bottom>mr.bottom+1)problems.push("Key action below first mobile view");
+      }
+    }
     if(home){
       if(!visible(document.querySelector(".identity p")))problems.push("Career subtitle hidden");
       const items=[...document.querySelectorAll(".quick-actions,.ask-jerry,.dock")].map(e=>e.getBoundingClientRect());
@@ -70,6 +85,42 @@ async function inspect(page,isHome){
     return [...new Set(problems)];
   },isHome);
 }
+
+async function checkInteriorChat(page,label){
+  const issues=[];
+  const trigger=page.locator(".interior-bottom [data-open-ai]").first();
+  if(!await trigger.count())return issues;
+  await trigger.click();
+  const modal=page.locator(".interior-ai.open");
+  await modal.waitFor({state:"visible"});
+  const inspect=()=>page.evaluate(()=>{
+    const bad=[],height=window.visualViewport?.height||innerHeight,width=window.visualViewport?.width||innerWidth,top=window.visualViewport?.offsetTop||0;
+    const panel=document.querySelector(".interior-ai .ai-card");
+    const rect=panel.getBoundingClientRect();
+    for(const selector of [".modal-close","#aiQuestion",".send-btn",".ai-privacy-note"]){
+      const el=panel.querySelector(selector),b=el?.getBoundingClientRect();
+      if(!b||b.width<=0||b.height<=0||b.left<rect.left-1||b.right>rect.right+1||b.top<rect.top-1||b.bottom>rect.bottom+1||b.left<-1||b.right>width+1||b.top<top-1||b.bottom>top+height+1)bad.push(selector+" outside chat viewport");
+      if(b&&selector!==".ai-privacy-note"&&(b.height<43||b.width<43))bad.push(selector+" undersized");
+    }
+    return bad;
+  });
+  issues.push(...await inspect());
+  await page.evaluate(()=>{
+    const messages=document.querySelector(".interior-chat-body #aiMessages");
+    const sample=document.createElement("div");
+    sample.className="ai-message assistant display-test-sample";
+    sample.textContent="Simulated long reply. ".repeat(170);
+    messages.append(sample);
+    const body=messages.closest(".interior-chat-body");body.scrollTop=body.scrollHeight;
+  });
+  issues.push(...await inspect());
+  if(["iphone","desktop","compact"].includes(name))await page.screenshot({path:path.join(out,safeName(label+" chat")+".png"),animations:"disabled"});
+  await page.evaluate(()=>document.querySelector(".display-test-sample")?.remove());
+  await modal.locator(".modal-close").click();
+  await modal.waitFor({state:"hidden"});
+  return [...new Set(issues)];
+}
+
 (async()=>{
   const browser=await profile.engine.launch({headless:true});
   const context=await browser.newContext({...profile.options,reducedMotion:"reduce",serviceWorkers:"block"});
@@ -91,12 +142,14 @@ async function inspect(page,isHome){
             document.documentElement.dataset.theme=theme==="day"?"day":"";
             document.documentElement.dataset.motion="paused";
             window.scrollTo(0,0);
+            const main=document.querySelector("main.inner-app");if(main)main.scrollTop=0;
           },{world,theme});
           const label=file+" / "+world+" / "+theme;
           const bad=await inspect(page,file==="index.html");
+          if(file==="about.html"||(["speakout.html","contact.html","booking.html","impact.html","media.html","speaking.html","consulting.html"].includes(file)&&world==="signature"&&theme==="night"))bad.push(...await checkInteriorChat(page,label));
           if(errors.length)bad.push(...errors.map(x=>"JavaScript: "+x));
-          const capture=bad.length||(["iphone","desktop"].includes(name)&&["index.html","careers.html","projects.html","booking.html"].includes(file));
-          if(capture)await page.screenshot({path:path.join(out,safeName(label)+".png"),animations:"disabled",fullPage:file!=="index.html"});
+          const capture=bad.length||(["iphone","desktop"].includes(name)&&["index.html","about.html","speakout.html","contact.html","careers.html","projects.html","booking.html"].includes(file));
+          if(capture)await page.screenshot({path:path.join(out,safeName(label)+".png"),animations:"disabled",fullPage:!["index.html","about.html","speakout.html","contact.html","booking.html"].includes(file)});
           if(bad.length)failures.push({label,issues:bad});
         }
       }
